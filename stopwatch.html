@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Stopwatch</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2b5876, #4e4376);
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .stopwatch {
+            font-size: 50px;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .timerdisplay {
+            font-size: 60px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        .buttons .btn {
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #fff;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        .buttons .btn:hover {
+            transform: scale(1.1);
+            background: #ffdd57;
+        }
+
+        .laps {
+            margin-top: 30px;
+            animation: slideUp 0.8s ease;
+        }
+
+        #lapList li {
+            list-style: none;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff;
+            }
+
+            to {
+                text-shadow: 0 0 25px #ffdd57;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="stopwatch">
+        <div class="timerdisplay">00 : 00 : 00</div>
+    </div>
+
+    <div class="buttons">
+        <button id="Startbtn" class="btn">Start</button>
+        <button id="Stopbtn" class="btn">Stop</button>
+        <button id="Lapbtn" class="btn">Lap</button>
+        <button id="Resetbtn" class="btn">Reset</button>
+    </div>
+
+    <div class="laps">
+        <h3>Laps</h3>
+        <ul id="lapList"></ul>
+    </div>
+
+    <script>
+        let timer = false;
+        let hr = 0, min = 0, sec = 0;
+
+        document.getElementById("Startbtn").onclick = () => {
+            timer = true;
+            stopwatch();
+        };
+
+        document.getElementById("Stopbtn").onclick = () => {
+            timer = false;
+        };
+
+        document.getElementById("Resetbtn").onclick = () => {
+            timer = false;
+            hr = min = sec = 0;
+            document.querySelector(".timerdisplay").innerHTML = "00 : 00 : 00";
+            document.getElementById("lapList").innerHTML = "";
+        };
+
+        document.getElementById("Lapbtn").onclick = () => {
+            let lapTime = document.querySelector(".timerdisplay").innerHTML;
+            let li = document.createElement("li");
+            li.textContent = "Lap: " + lapTime;
+            document.getElementById("lapList").appendChild(li);
+        };
+
+        function stopwatch() {
+            if (timer) {
+
+                sec += 0.01; // fast increase
+
+                if (sec >= 60) {
+                    min++;
+                    sec = 0;
+                }
+                if (min >= 60) {
+                    hr++;
+                    min = 0;
+                }
+
+                let h = hr < 10 ? "0" + hr : hr;
+                let m = min < 10 ? "0" + min : min;
+                let s = sec < 10 ? "0" + sec.toFixed(2) : sec.toFixed(2);
+
+                document.querySelector(".timerdisplay").innerHTML = `${h} : ${m} : ${s}`;
+
+                setTimeout(stopwatch, 10); // <<<< SUPER FAST
+            }
+        }
+    </script>
+
+</body>
+
+</html>
